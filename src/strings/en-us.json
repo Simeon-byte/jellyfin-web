@@ -1491,6 +1491,7 @@
     "RetryWithGlobalSearch": "Retry with a global search",
     "Reset": "Reset",
     "ResetPassword": "Reset Password",
+    "ResetPlaybackPosition": "Reset Playback Position",
     "ResolutionMatchSource": "Match Source",
     "Restart": "Restart",
     "ResumeAt": "Resume from {0}",
