@@ -63,6 +63,20 @@ export async function getCommands(options) {
                 icon: 'play_arrow'
             });
         }
+
+        if (
+            options.resetplaybackposition
+            && item.UserData?.PlaybackPositionTicks > 0
+            && item.Type !== 'Program'
+            && item.Type !== 'TvChannel'
+        ) {
+            commands.push({
+                name: globalize.translate('ResetPlaybackPosition'),
+                // 'Reset Playback Position',
+                id: 'resetplaybackposition',
+                icon: 'restore'
+            });
+        }
     }
 
     if (playbackManager.getCurrentPlayer() !== null) {
@@ -545,6 +559,18 @@ function executeCommand(item, id, options) {
                 play(item, false);
                 getResolveFunction(resolve, id)();
                 break;
+            case 'resetplaybackposition':
+                resetPlaybackPosition(apiClient, item).then(
+                    getResolveFunction(
+                        resolve,
+                        id,
+                        true,
+                        false,
+                        itemId
+                    ),
+                    getResolveFunction(resolve, id)
+                );
+                break;
             case 'resume':
                 play(item, true);
                 getResolveFunction(resolve, id)();
@@ -710,6 +736,10 @@ function play(item, resume, queue, queueNext) {
             }
         });
     }
+}
+
+function resetPlaybackPosition(apiClient, item) {
+    return apiClient.markUnplayed(apiClient.getCurrentUserId(), item.Id, new Date());
 }
 
 function editItem(apiClient, item) {

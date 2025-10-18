@@ -160,6 +160,7 @@ function showContextMenu(card, options = {}) {
                     queue: true,
                     playAllFromHere: item.Type === 'Season' || !item.IsFolder,
                     queueAllFromHere: !item.IsFolder,
+                    resetplaybackposition: true,
                     playlistId,
                     canEditPlaylist: !!playlistPerms.CanEdit,
                     collectionId,
